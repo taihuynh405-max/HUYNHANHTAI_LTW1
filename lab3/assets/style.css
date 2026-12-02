@@ -1,0 +1,247 @@
+body {
+    margin: 0;
+    background-color: #FAFBFC;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    color: #4A4A4A;
+}
+
+
+/* KHUNG CHÍNH */
+
+main.container {
+    max-width: 1100px;
+    min-height: 500px;
+}
+
+
+/* TIÊU ĐỀ BẢNG */
+
+.table-title {
+    font-size: 18px;
+    font-weight: 500;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    color: #557A95;
+}
+
+
+/* BẢNG */
+
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+}
+
+
+/* ĐẦU BẢNG */
+
+.product-table thead th {
+    background-color: #7FA6B8;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 7px;
+    border: 1px solid #7FA6B8;
+}
+
+
+/* Ô BẢNG */
+
+.product-table tbody td {
+    font-size: 11px;
+    padding: 7px;
+    border: 1px solid #D9E1E5;
+    color: #4A4A4A;
+}
+
+
+/* DÒNG XEN KẼ */
+
+.product-table tbody tr:nth-child(even) {
+    background-color: #F1F6F8;
+}
+
+
+/* DI CHUỘT */
+
+.product-table tbody tr:hover {
+    background-color: #E5EEF2;
+}
+
+
+/* DÒNG TỔNG */
+
+.product-table tfoot td {
+    background-color: #FFF3D9;
+    color: #66563D;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 7px;
+    border: 1px solid #E5D9BE;
+}
+
+
+/* NỘI DUNG */
+
+main h2 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #557A95;
+}
+
+main p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #555555;
+}
+
+
+/* FOOTER */
+
+.footer {
+    background-color: #596B72;
+    color: #F5F7F8;
+    padding: 25px 0 15px;
+    margin-top: 20px;
+}
+
+
+.footer h5 {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #FFFFFF;
+}
+
+
+.footer p,
+.footer li,
+.footer a {
+    font-size: 11px;
+}
+
+
+.footer p {
+    margin-bottom: 5px;
+    color: #E1E7E9;
+}
+
+
+.footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+
+.footer li {
+    margin-bottom: 5px;
+}
+
+
+.footer a {
+    color: #E4EBED;
+    text-decoration: none;
+}
+
+
+.footer a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+
+.footer hr {
+    border-color: #7C8C92;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+
+.copyright {
+    text-align: center;
+    font-size: 11px;
+    padding-top: 5px;
+    color: #D4DDE0;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    min-height: 35px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    background-color: #557A95 !important;
+}
+
+
+.navbar-brand {
+    font-size: 12px;
+    color: #FFFFFF !important;
+}
+
+
+.navbar .nav-link {
+    font-size: 11px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    color: #FFFFFF !important;
+}
+
+
+.navbar .nav-link:hover {
+    color: #E3F0F5 !important;
+}
+
+
+/* Ô TÌM KIẾM */
+
+.navbar .form-control {
+    width: 130px;
+    height: 25px;
+    font-size: 10px;
+    padding: 3px 6px;
+    border: 1px solid #D5E0E5;
+    color: #4A4A4A;
+}
+
+
+/* NÚT TÌM */
+
+.navbar .btn {
+    height: 25px;
+    font-size: 10px;
+    padding: 2px 8px;
+    color: #557A95;
+    background-color: #FFFFFF;
+    border-color: #D5E0E5;
+}
+
+
+.navbar .btn:hover {
+    background-color: #E5EEF2;
+    color: #45677D;
+}
+
+
+/* DROPDOWN */
+
+.navbar .dropdown-menu {
+    border: 1px solid #D9E1E5;
+}
+
+
+.navbar .dropdown-item {
+    font-size: 11px;
+    color: #4A4A4A;
+}
+
+
+.navbar .dropdown-item:hover {
+    background-color: #F1F6F8;
+    color: #557A95;
+}
