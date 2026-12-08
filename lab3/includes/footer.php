@@ -54,6 +54,11 @@
                         </a>
                     </li>
                     <li>
+                        <a href="form-get.php">
+                            Form GET
+                        </a>
+                    </li>
+                    <li>
                         <a href="form-post.php">
                             Form POST
                         </a>
