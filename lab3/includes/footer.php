@@ -39,7 +39,7 @@
 
                     <li>
                         <a href="about.php">
-                            Giới thiệ<u></u>
+                            Giới thiệu<u></u>
                         </a>
                     </li>
 
@@ -54,8 +54,13 @@
                         </a>
                     </li>
                     <li>
-                        <a href="form-get.php">
-                            Form Get
+                        <a href="form-post.php">
+                            Form POST
+                        </a>
+                    </li>
+                    <li>
+                        <a href="student-search.php">
+                            Thong tin hoc sinh
                         </a>
                     </li>
                 </ul>

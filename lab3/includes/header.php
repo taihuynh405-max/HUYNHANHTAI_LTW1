@@ -100,8 +100,14 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="form-get.php">
-                        Form GET
+                    <a class="nav-link" href="form-post.php">
+                        Form POST
+                    </a>
+                </li>
+                <li class="nav-item">
+
+                    <a class="nav-link" href="student-search.php">
+                         Tìm kiếm SV
                     </a>
                 </li>
             </ul>
