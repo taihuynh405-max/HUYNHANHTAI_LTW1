@@ -1,19 +1,25 @@
 <?php
-require_once __DIR__ . "/dao/StudentDAO.php";
+// require_once __DIR__ . "/dao/StudentDAO.php";
+// $studentDAO = new StudentDAO();
 
-// Không có tham số id trên URL -> quay về danh sách
+require_once __DIR__ . "/dao/StudentDAOPDO.php";
+
 if (!isset($_GET["id"])) {
     header("Location: student_index.php");
     exit;
 }
 
-// Chỉ chấp nhận id là số nguyên dương, ngược lại coi như không tìm thấy
 $id = filter_var($_GET["id"], FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
 
 $student = null;
+$error = "";
 if ($id !== false) {
-    $studentDAO = new StudentDAO();
-    $student = $studentDAO->getById($id);
+    try {
+        $studentDAO = new StudentDAOPDO();
+        $student = $studentDAO->getById($id);
+    } catch (PDOException $e) {
+        $error = "Lỗi: " . $e->getMessage();
+    }
 }
 
 $pageTitle = "Chi tiết sinh viên";
@@ -21,7 +27,10 @@ require_once __DIR__ . "/includes/header.php";
 ?>
 <main class="container my-5">
     <section class="mb-5">
-        <?php if ($student === null) { ?>
+        <?php if ($error !== "") { ?>
+            <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
+            <a href="student_index.php" class="btn btn-secondary">Quay lại</a>
+        <?php } elseif ($student === null) { ?>
             <div class="alert alert-warning">
                 Không tìm thấy thông tin sinh viên!
             </div>

@@ -1,48 +1,54 @@
 <?php
-require_once __DIR__ . "/dao/StudentDAO.php";
-require_once __DIR__ . "/includes/validation.php";
+// require_once __DIR__ . "/dao/StudentDAO.php";
+// $studentDAO = new StudentDAO();
 
-$studentDAO = new StudentDAO();
+require_once __DIR__ . "/dao/StudentDAOPDO.php";
 
 if (!isset($_GET["id"])) {
     header("Location: student_index.php");
     exit;
 }
 
-$id = (int)$_GET["id"];
-$student = $studentDAO->getById($id);
+$id = filter_var($_GET["id"], FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
+$student = null;
 $errors = [];
 $data = ["studentCode" => "", "fullName" => "", "phone" => "", "gender" => "Nam"];
 
-if ($student != null) {
-    // Hiển thị thông tin hiện tại lên form
-    $data = [
-        "studentCode" => $student->studentCode,
-        "fullName"    => $student->fullName,
-        "phone"       => (string)$student->phone,
-        "gender"      => $student->gender,
-    ];
+if ($id !== false) {
+    try {
+        $studentDAO = new StudentDAOPDO();
+        $student = $studentDAO->getById($id);
 
-    if ($_SERVER["REQUEST_METHOD"] == "POST") {
-        $data = getStudentInput(); // giữ lại dữ liệu đã nhập
-        $errors = validateStudent($data);
+        if ($student !== null) {
+            $data = [
+                "studentCode" => $student->studentCode,
+                "fullName"    => $student->fullName,
+                "phone"       => (string)$student->phone,
+                "gender"      => $student->gender,
+            ];
 
-        if (empty($errors) && $studentDAO->existsCode($data["studentCode"], $id)) {
-            $errors[] = "Mã sinh viên đã tồn tại.";
-        }
+            if ($_SERVER["REQUEST_METHOD"] == "POST") {
+                $data = [
+                    "studentCode" => trim($_POST["studentCode"] ?? ""),
+                    "fullName"    => trim($_POST["fullName"] ?? ""),
+                    "phone"       => trim($_POST["phone"] ?? ""),
+                    "gender"      => $_POST["gender"] ?? "Nam",
+                ];
 
-        if (empty($errors)) {
-            $student->studentCode = $data["studentCode"];
-            $student->fullName = $data["fullName"];
-            $student->phone = $data["phone"] === "" ? null : $data["phone"];
-            $student->gender = $data["gender"];
+                $student->studentCode = $data["studentCode"];
+                $student->fullName = $data["fullName"];
+                $student->phone = $data["phone"] === "" ? null : $data["phone"];
+                $student->gender = $data["gender"];
 
-            if ($studentDAO->update($student)) {
-                header("Location: student_index.php");
-                exit;
+                if ($studentDAO->update($student)) {
+                    header("Location: student_index.php");
+                    exit;
+                }
+                $errors[] = "Cập nhật sinh viên thất bại! (Mã sinh viên có thể đã tồn tại)";
             }
-            $errors[] = "Cập nhật sinh viên thất bại!";
         }
+    } catch (PDOException $e) {
+        $errors[] = "Lỗi: " . $e->getMessage();
     }
 }
 
@@ -51,8 +57,11 @@ $formTitle = "Cập nhật sinh viên";
 $submitText = "Cập nhật";
 require_once __DIR__ . "/includes/header.php";
 
-if ($student == null) { ?>
+if ($student === null) { ?>
     <main class="container my-5">
+        <?php foreach ($errors as $err) { ?>
+            <div class="alert alert-danger"><?= htmlspecialchars($err) ?></div>
+        <?php } ?>
         <div class="alert alert-warning">Không tìm thấy thông tin sinh viên!</div>
         <a href="student_index.php" class="btn btn-secondary">Quay lại</a>
     </main>

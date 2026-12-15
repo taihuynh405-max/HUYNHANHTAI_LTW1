@@ -1,21 +1,22 @@
 <?php
-require_once __DIR__ . "/dao/StudentDAO.php";
-require_once __DIR__ . "/includes/validation.php";
+// require_once __DIR__ . "/dao/StudentDAO.php";
+// $studentDAO = new StudentDAO();
 
-$studentDAO = new StudentDAO();
+require_once __DIR__ . "/dao/StudentDAOPDO.php";
+
 $errors = [];
 $data = ["studentCode" => "", "fullName" => "", "phone" => "", "gender" => "Nam"];
 
-// Xử lý khi người dùng nhấn nút Lưu
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $data = getStudentInput();
-    $errors = validateStudent($data);
+    $data = [
+        "studentCode" => trim($_POST["studentCode"] ?? ""),
+        "fullName"    => trim($_POST["fullName"] ?? ""),
+        "phone"       => trim($_POST["phone"] ?? ""),
+        "gender"      => $_POST["gender"] ?? "Nam",
+    ];
 
-    if (empty($errors) && $studentDAO->existsCode($data["studentCode"])) {
-        $errors[] = "Mã sinh viên đã tồn tại.";
-    }
-
-    if (empty($errors)) {
+    try {
+        $studentDAO = new StudentDAOPDO();
         $student = new Student(
             $data["studentCode"],
             $data["fullName"],
@@ -27,7 +28,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             header("Location: student_index.php");
             exit;
         }
-        $errors[] = "Thêm sinh viên thất bại!";
+        $errors[] = "Thêm sinh viên thất bại! (Mã sinh viên có thể đã tồn tại)";
+    } catch (PDOException $e) {
+        $errors[] = "Lỗi: " . $e->getMessage();
     }
 }
 

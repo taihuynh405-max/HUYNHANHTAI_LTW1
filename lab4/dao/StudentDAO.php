@@ -64,15 +64,19 @@ class StudentDAO
     {
         $sql = "INSERT INTO students(studentcode, fullname, phone, gender)
                 VALUES (?, ?, ?, ?)";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param(
-            "ssss",
-            $student->studentCode,
-            $student->fullName,
-            $student->phone,
-            $student->gender
-        );
-        return $stmt->execute();
+        try {
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param(
+                "ssss",
+                $student->studentCode,
+                $student->fullName,
+                $student->phone,
+                $student->gender
+            );
+            return $stmt->execute();
+        } catch (mysqli_sql_exception $e) {
+            return false;
+        }
     }
 
     public function update(Student $student): bool
@@ -80,23 +84,32 @@ class StudentDAO
         $sql = "UPDATE students
                 SET studentcode = ?, fullname = ?, phone = ?, gender = ?
                 WHERE id = ?";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param(
-            "ssssi",
-            $student->studentCode,
-            $student->fullName,
-            $student->phone,
-            $student->gender,
-            $student->id
-        );
-        return $stmt->execute();
+        try {
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param(
+                "ssssi",
+                $student->studentCode,
+                $student->fullName,
+                $student->phone,
+                $student->gender,
+                $student->id
+            );
+            return $stmt->execute();
+        } catch (mysqli_sql_exception $e) {
+            return false;
+        }
     }
 
     public function delete(int $id): bool
     {
         $sql = "DELETE FROM students WHERE id = ?";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("i", $id);
-        return $stmt->execute();
+        try {
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("i", $id);
+            $stmt->execute();
+            return $stmt->affected_rows > 0;
+        } catch (mysqli_sql_exception $e) {
+            return false;
+        }
     }
 }

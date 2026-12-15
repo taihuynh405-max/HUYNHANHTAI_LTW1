@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 09, 2026 at 08:39 AM
+-- Generation Time: Dec 15, 2026 at 07:12 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -39,10 +39,10 @@ CREATE TABLE `courses` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `students`
+-- Table structure for table `student`
 --
 
-CREATE TABLE `students` (
+CREATE TABLE `student` (
   `id` int(11) NOT NULL,
   `studentcode` varchar(20) NOT NULL,
   `fullname` varchar(100) NOT NULL,
@@ -52,14 +52,14 @@ CREATE TABLE `students` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `students`
+-- Dumping data for table `student`
 --
 
-INSERT INTO `students` (`id`, `studentcode`, `fullname`, `phone`, `gender`, `created_at`) VALUES
-(1, 'SV001', 'SINH VIEN 1', '092812984', 'nam', '2026-12-09 07:30:31'),
-(3, 'SV003', 'SINH VIEN 3', NULL, 'nam', '2026-12-09 07:30:31'),
-(4, 'SV004', 'SINH VIEN 4', NULL, 'Nam', '2026-12-09 07:30:31'),
-(5, 'SV005', 'SINH VIEN 5', NULL, 'nữ', '2026-12-09 07:30:31');
+INSERT INTO `student` (`id`, `studentcode`, `fullname`, `phone`, `gender`, `created_at`) VALUES
+(1, 'SV001', 'Vo Thi My Lan (yeu)', '1233324234', '20', '2026-12-15 06:07:10'),
+(2, 'SV002', 'Nguyen thi huyen trang ngu', NULL, '19', '2026-12-15 06:07:10'),
+(4, 'SV004', 'Tran Anh Tuat', NULL, '21', '2026-12-15 06:07:10'),
+(5, 'SV005', 'Tan nhat tuong gay', NULL, '19', '2026-12-15 06:07:10');
 
 --
 -- Indexes for dumped tables
@@ -72,9 +72,9 @@ ALTER TABLE `courses`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `students`
+-- Indexes for table `student`
 --
-ALTER TABLE `students`
+ALTER TABLE `student`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `studentcode` (`studentcode`);
 
@@ -89,9 +89,9 @@ ALTER TABLE `courses`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `students`
+-- AUTO_INCREMENT for table `student`
 --
-ALTER TABLE `students`
+ALTER TABLE `student`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 COMMIT;
 

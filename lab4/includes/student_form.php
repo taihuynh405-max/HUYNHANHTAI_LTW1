@@ -1,6 +1,4 @@
 <?php
-// Form dùng chung cho student_add.php và student_edit.php
-// Cần có: $formTitle, $submitText, $data (mảng), $errors (mảng)
 ?>
 <div class="container mt-4">
     <h2><?= htmlspecialchars($formTitle) ?></h2>
